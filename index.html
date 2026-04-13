@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehribon Oshxona - Restaurant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-teal-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">🍽️ Mehribon Oshxona</h1>
+            <div class="flex gap-6">
+                <button onclick="showPage('home')" class="hover:text-teal-200">Bosh sahifa</button>
+                <button onclick="showPage('menu')" class="hover:text-teal-200">Menyu</button>
+                <button onclick="showPage('booking')" class="hover:text-teal-200">Bron</button>
+                <button onclick="showPage('contact')" class="hover:text-teal-200">Aloqa</button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home" class="max-w-6xl mx-auto px-4 py-8">
+        <div class="relative h-[400px] rounded-2xl overflow-hidden mb-8">
+            <div class="absolute inset-0 bg-gradient-to-r from-teal-900 to-transparent z-10"></div>
+            <div class="absolute inset-0 flex items-center z-20">
+                <div class="text-white px-8">
+                    <h2 class="text-4xl font-bold mb-2">Eng Mazali O'zbek Taomlari</h2>
+                    <p class="text-xl mb-4">An'anaviy retseptlar, zamonaviy xizmat</p>
+                    <button onclick="showPage('menu')" class="bg-teal-500 px-6 py-3 rounded-lg font-bold hover:bg-teal-400 transition">Menyuni Ko'rish</button>
+                </div>
+            </div>
+            <div class="absolute inset-0 bg-teal-800 flex items-center justify-center text-9xl">🍖</div>
+        </div>
+        
+        <h3 class="text-2xl font-bold text-gray-800 mb-4">Nima yangilik?</h3>
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow p-6">
+                <div class="text-4xl mb-2">🎁</div>
+                <h4 class="font-bold text-lg">Chegirmalar</h4>
+                <p class="text-gray-500">Har kuni 10% chegirma</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6">
+                <div class="text-4xl mb-2">🚚</div>
+                <h4 class="font-bold text-lg">Yetkazib Berish</h4>
+                <p class="text-gray-500">Bepul yetkazish 50ming so'mdan</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6">
+                <div class="text-4xl mb-2">🎉</div>
+                <h4 class="font-bold text-lg">Maxsus Takliflar</h4>
+                <p class="text-gray-500">Tug'ilgan kun uchun 20% chegirma</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu" class="max-w-6xl mx-auto px-4 py-8 hidden">
+        <h2 class="text-2xl font-bold text-teal-600 mb-6">Menyu</h2>
+        
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button onclick="filterMenu('all')" class="filter-btn px-4 py-2 bg-teal-500 text-white rounded-full">Barcha</button>
+            <button onclick="filterMenu('salat')" class="filter-btn px-4 py-2 bg-gray-200 rounded-full hover:bg-teal-500 hover:text-white transition">Salatlar</button>
+            <button onclick="filterMenu('soup')" class="filter-btn px-4 py-2 bg-gray-200 rounded-full hover:bg-teal-500 hover:text-white transition">Sho'rvalar</button>
+            <button onclick="filterMenu('main')" class="filter-btn px-4 py-2 bg-gray-200 rounded-full hover:bg-teal-500 hover:text-white transition">Asosiy taomlar</button>
+            <button onclick="filterMenu('dessert')" class="filter-btn px-4 py-2 bg-gray-200 rounded-full hover:bg-teal-500 hover:text-white transition">Dessertlar</button>
+            <button onclick="filterMenu('drink')" class="filter-btn px-4 py-2 bg-gray-200 rounded-full hover:bg-teal-500 hover:text-white transition">Ichimliklar</button>
+        </div>
+        
+        <div id="menuGrid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+
+    <div id="booking" class="max-w-4xl mx-auto px-4 py-8 hidden">
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-teal-600 mb-6 text-center">Stol Bron Qilish</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-gray-600 mb-1">Ism-Familiya:</label>
+                    <input type="text" id="bookName" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500" placeholder="Karimov Ali">
+                </div>
+                <div>
+                    <label class="block text-gray-600 mb-1">Telefon:</label>
+                    <input type="tel" id="bookPhone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500" placeholder="+998901234567">
+                </div>
+                <div>
+                    <label class="block text-gray-600 mb-1">Sana:</label>
+                    <input type="date" id="bookDate" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500">
+                </div>
+                <div>
+                    <label class="block text-gray-600 mb-1">Vaqt:</label>
+                    <select id="bookTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500">
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:00">20:00</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-600 mb-1">Odamlar soni:</label>
+                    <select id="bookPeople" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500">
+                        <option value="1">1 kishi</option>
+                        <option value="2">2 kishi</option>
+                        <option value="3">3 kishi</option>
+                        <option value="4">4 kishi</option>
+                        <option value="5">5 kishi</option>
+                        <option value="6">6 kishi</option>
+                        <option value="7+">7+ kishi</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-600 mb-1">Stol turi:</label>
+                    <select id="bookTable" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500">
+                        <option value="oddiy">Oddiy</option>
+                        <option value="vip">VIP</option>
+                        <option value="oilaviy">Oilaviy</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mt-6">
+                <label class="block text-gray-600 mb-1">Qo'shimcha izoh:</label>
+                <textarea id="bookNote" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500" rows="2" placeholder="Maxsus tilaklar..."></textarea>
+            </div>
+            
+            <button onclick="submitBooking()" class="w-full bg-teal-600 text-white py-4 rounded-lg font-bold hover:bg-teal-700 transition mt-6">Bron Qilish</button>
+        </div>
+    </div>
+
+    <div id="contact" class="max-w-4xl mx-auto px-4 py-8 hidden">
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-bold text-teal-600 mb-6">Bizning Manzil</h2>
+            <div class="text-center">
+                <div class="text-6xl mb-4">📍</div>
+                <p class="text-xl font-bold">Toshkent, Amir Temur ko'chasi 25</p>
+                <p class="text-gray-500">Metro: " Amir Temur" bekatidan 5 daqiqa</p>
+            </div>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-xl shadow p-6 text-center">
+                <div class="text-3xl mb-2">📞</div>
+                <p class="font-bold">Telefon</p>
+                <p class="text-teal-600">+998 90 123-45-67</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6 text-center">
+                <div class="text-3xl mb-2">🕐</div>
+                <p class="font-bold">Ish Vaqti</p>
+                <p class="text-teal-600">Har kun 10:00 - 23:00</p>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6 text-center">
+                <div class="text-3xl mb-2">✉️</div>
+                <p class="font-bold">Email</p>
+                <p class="text-teal-600">info@mehribon.uz</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md text-center">
+            <div class="text-6xl mb-4">✅</div>
+            <h3 class="text-2xl font-bold text-teal-600 mb-2">Muvaffaqiyat!</h3>
+            <p class="text-gray-600 mb-4" id="successMessage">Bron qabul qilindi!</p>
+            <button onclick="closeModal()" class="bg-teal-600 text-white px-6 py-2 rounded-lg">Yopish</button>
+        </div>
+    </div>
+
+    <footer class="bg-teal-700 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-2xl font-bold mb-2">🍽️ Mehribon Oshxona</p>
+            <p class="text-teal-200">Eng yaxshi o'zbek taomlari</p>
+            <p class="text-teal-200 mt-2">© 2024 Barcha huquqlar himoyalangan</p>
+        </div>
+    </footer>
+
+    <script>
+        const menu = [
+            { id: 1, name: "Lag'mon", category: "main", price: 35000, desc: "An'anaviy lag'mon", emoji: "🍜" },
+            { id: 2, name: "Osh", category: "main", price: 40000, desc: "Xonim osh", emoji: "🍚" },
+            { id: 3, name: "Somsa", category: "main", price: 15000, desc: "Gazak somsa", emoji: "🥟" },
+            { id: 4, name: "Shurva", category: "soup", price: 25000, desc: "Mastava", emoji: "🍲" },
+            { id: 5, name: "Manti", category: "main", price: 30000, desc: "Kattakon manti", emoji: "🥟" },
+            { id: 6, name: "Kebab", category: "main", price: 45000, desc: "Qo'y kebab", emoji: "🍖" },
+            { id: 7, name: "Grechka", category: "main", price: 20000, desc: "Grechka va kotlet", emoji: "🥘" },
+            { id: 8, name: "KFC", category: "main", price: 35000, desc: "Qanot va chips", emoji: "🍗" },
+            { id: 9, name: "Salat", category: "salat", price: 15000, desc: "Olivye salati", emoji: "🥗" },
+            { id: 10, name: "Coleslaw", category: "salat", price: 12000, desc: "Krest salati", emoji: "🥬" },
+            { id: 11, name: "Moxito", category: "drink", price: 20000, desc: "Yashil moxito", emoji: "🍹" },
+            { id: 12, name: "Kola", category: "drink", price: 8000, desc: "Coca Cola", emoji: "🥤" },
+            { id: 13, name: "Choy", category: "drink", price: 5000, desc: "Ko'k choy", emoji: "🍵" },
+            { id: 14, name: "Pahlava", category: "dessert", price: 25000, desc: "Turkmiston pahlava", emoji: "🧁" },
+            { id: 15, name: "Napoleon", category: "dessert", price: 20000, desc: "Tort Napoleon", emoji: "🍰" },
+            { id: 16, name: "Ice Cream", category: "dessert", price: 15000, desc: "Pista muzqaymoq", emoji: "🍦" }
+        ];
+        
+        function showPage(page) {
+            ['home', 'menu', 'booking', 'contact'].forEach(p => {
+                document.getElementById(p).classList.add('hidden');
+            });
+            document.getElementById(page).classList.remove('hidden');
+            
+            if (page === 'menu') renderMenu('all');
+            window.scrollTo(0, 0);
+        }
+        
+        function renderMenu(filter) {
+            const container = document.getElementById('menuGrid');
+            const filtered = filter === 'all' ? menu : menu.filter(m => m.category === filter);
+            
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden">
+                    <div class="h-32 bg-teal-100 flex items-center justify-center text-6xl">${item.emoji}</div>
+                    <div class="p-4">
+                        <p class="font-bold text-lg">${item.name}</p>
+                        <p class="text-gray-500 text-sm mb-2">${item.desc}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-teal-600 font-bold">${item.price.toLocaleString()} so'm</span>
+                            <button onclick="addToOrder('${item.name}', ${item.price})" class="bg-teal-500 text-white px-3 py-1 rounded-lg hover:bg-teal-600 transition">Buyurtma</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function filterMenu(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-500', 'text-white');
+                btn.classList.add('bg-gray-200');
+            });
+            event.target.classList.remove('bg-gray-200');
+            event.target.classList.add('bg-teal-500', 'text-white');
+            renderMenu(category);
+        }
+        
+        function addToOrder(name, price) {
+            document.getElementById('successMessage').textContent = `${name} buyurtmaga qo'shildi!`;
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+        
+        function submitBooking() {
+            const name = document.getElementById('bookName').value;
+            const phone = document.getElementById('bookPhone').value;
+            const date = document.getElementById('bookDate').value;
+            const time = document.getElementById('bookTime').value;
+            const people = document.getElementById('bookPeople').value;
+            
+            if (!name || !phone || !date) {
+                alert('Iltimos, majburiy maydonlarni to\'ldiring!');
+                return;
+            }
+            
+            document.getElementById('successMessage').textContent = `Stol ${date} kuni ${time} ga bron qilindi!`;
+            document.getElementById('successModal').classList.remove('hidden');
+            
+            document.getElementById('bookName').value = '';
+            document.getElementById('bookPhone').value = '';
+            document.getElementById('bookDate').value = '';
+            document.getElementById('bookNote').value = '';
+        }
+        
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+        
+        renderMenu('all');
+    </script>
+</body>
+</html>
